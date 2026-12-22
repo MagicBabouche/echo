@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ECHO – ton carnet de mémoire</title>
+<title>ECHO – ton Concept de mémoire</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#F7F3FB;--ink:#3A3550;--muted:#7B7594;--surface:rgba(255,255,255,.7);--line:rgba(120,100,160,.2);--accent:#6F5BB0;--on:#fff;--ok:#3E9B78;--bad:#C75A74;--b1:#E3D8FA;--b2:#FFE1D6;--b3:#D6F1E4;--grain:.42;
@@ -594,7 +594,7 @@ body{background:#030609}
 /* Listes : grain un peu plus léger sur le cadre ouvert et la fenêtre de création */
 .glass.glass.tint.tint::after,#ldlg#ldlg#ldlg::after{opacity:.07}
 
-/* Titre « Personnaliser la liste » : même blanc que les titres du Carnet */
+/* Titre « Personnaliser la liste » : même blanc que les titres du Concept */
 #ldlg#ldlg #ltitle{color:#FFF6EC}
 </style>
 <style id="v6">
@@ -649,7 +649,7 @@ dialog{box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100dvh
 <div id="fond" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
  <div class="top"><div class="logo"></div>
-  <div class="navs"><div class="tabs" role="tablist"><button role="tab" data-t="home" aria-selected="true">Carnet</button><button role="tab" data-t="lists" aria-selected="false">Liste</button></div><div class="tabs aside" role="tablist"><button role="tab" data-t="test" aria-selected="false">Tester ma mémoire</button></div></div></div>
+  <div class="navs"><div class="tabs" role="tablist"><button role="tab" data-t="home" aria-selected="true">Concept</button><button role="tab" data-t="lists" aria-selected="false">Liste</button></div><div class="tabs aside" role="tablist"><button role="tab" data-t="test" aria-selected="false">Tester ma mémoire</button></div></div></div>
  <section id="home">
   <div class="hero">
    
@@ -673,14 +673,14 @@ dialog{box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100dvh
 </div>
 
 <dialog id="dlg"><div class="dl">
- <h2 id="ntitle">Nouvelle information</h2>
+ <h2 id="ntitle">Nouveau concept</h2>
  <label for="t">Titre ou concept</label><div class="tw"><input id="t" placeholder="Ex. : L’effet Zeigarnik"><input type="color" class="tcb" id="tcb-n" aria-label="Choisir la couleur du titre" title="Choisir la couleur du titre"><button type="button" class="tcr" id="tcr-n" aria-label="Couleur aléatoire" title="Couleur aléatoire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg></button></div>
  <label id="nlab">Ce que je retiens</label><div class="rt"><div class="rtb" id="rtb" role="toolbar" aria-label="Mise en forme"><select data-f="fontName" aria-label="Police"><option value="Jost">Jost</option><option value="Cormorant Garamond">Cormorant</option><option value="Georgia">Georgia</option><option value="Arial">Arial</option><option value="Trebuchet MS">Trebuchet</option><option value="Courier New">Machine</option></select><select data-f="fontSize" aria-label="Taille du texte"><option value="2">Petit</option><option value="3" selected>Normal</option><option value="5">Grand</option><option value="6">Très grand</option></select><span class="sep"></span><button type="button" data-c="bold" title="Gras" aria-label="Gras"><b>G</b></button><button type="button" data-c="italic" title="Italique" aria-label="Italique"><i>I</i></button><button type="button" data-c="underline" title="Souligné" aria-label="Souligné"><u>S</u></button><span class="sep"></span><button type="button" data-c="justifyLeft" title="Aligné à gauche" aria-label="Aligné à gauche"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 2.5h12M1 5.8h8M1 9.2h12M1 12.5h8"/></svg></button><button type="button" data-c="justifyCenter" title="Centré" aria-label="Centré"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 2.5h12M3 5.8h8M1 9.2h12M3 12.5h8"/></svg></button><button type="button" data-c="justifyRight" title="Aligné à droite" aria-label="Aligné à droite"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 2.5h12M5 5.8h8M1 9.2h12M5 12.5h8"/></svg></button><button type="button" data-c="justifyFull" title="Justifié" aria-label="Justifié"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 2.5h12M1 5.8h12M1 9.2h12M1 12.5h12"/></svg></button><span class="sep"></span><button type="button" data-c="insertUnorderedList" title="Puces" aria-label="Puces">•≡</button></div><div id="n" class="rte" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="nlab" data-ph="Écris-le avec tes mots, en une ou deux phrases."></div></div>
   <label for="src">D’où ça vient ?</label><input id="src" placeholder="Livre, podcast, personne, cours…">
  <label>Catégorie</label><div class="kinds" id="kinds"></div>
  <label class="cb"><input type="checkbox" id="rev"> Ajouter aux révisions possibles</label>
  <div id="pk"></div>
- <div class="acts"><button class="btn soft" id="cancel">Annuler</button><button class="btn" id="save">Ajouter à mon carnet</button></div>
+ <div class="acts"><button class="btn soft" id="cancel">Annuler</button><button class="btn" id="save">Ajouter à mon Concept</button></div>
 </div></dialog>
 <dialog id="ldlg"><div class="dl">
  <h2 id="ltitle">Nouvelle liste</h2>
@@ -690,7 +690,7 @@ dialog{box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100dvh
  <div class="acts"><button class="btn soft" id="lcancel">Annuler</button><button class="btn" id="lok">Créer la liste</button></div>
 </div></dialog>
 <button class="plus" id="open" aria-label="Ajouter" aria-haspopup="true" aria-expanded="false"><span>+</span></button>
-<div class="fm" id="fm" hidden><button class="chip" data-add="note">Nouvelle information</button><button class="chip" data-add="list">Nouvelle liste</button></div>
+<div class="fm" id="fm" hidden><button class="chip" data-add="note">Nouveau concept</button><button class="chip" data-add="list">Nouvelle liste</button></div>
 <dialog id="cdlg"><div class="dl"><h2>Supprimer ?</h2><p id="cmsg" style="margin:8px 0 0"></p>
  <div class="acts"><button class="btn soft" id="cno" autofocus>Annuler</button><button class="btn danger" id="cyes">Oui, supprimer</button></div></div></dialog>
 <div class="hist" role="group" aria-label="Historique"><button class="chip" id="hu" disabled title="Annuler la dernière action">↶ Retour</button><button class="chip" id="hr" disabled title="Rétablir l’action annulée">↷ Revenir</button></div>
@@ -733,26 +733,26 @@ const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1900)}
 let kind="Concept",fcat="",tab="home",CF="",CO=false;
 
-/* Carnet */
+/* Concept */
 function catBtn(){return `<div class="cw"><button type="button" class="cbtn" id="cbt" aria-expanded="${CO}">Catégorie${CF?" : "+esc(CF):""} ▾</button>${CO?`<div class="clist">${["Tout",...S.cats].map(c=>`<button type="button" class="${(c==="Tout"?!CF:c===CF)?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}</div>`}
 $("#mini").addEventListener("click",e=>{if(e.target.closest("#cbt")){CO=!CO;renderLib();return}const b=e.target.closest("[data-cat]");if(b){CF=b.dataset.cat==="Tout"?"":b.dataset.cat;CO=false;renderHome()}});
 document.addEventListener("click",e=>{if(CO&&!e.target.closest(".cw")){CO=false;renderLib()}});
 function renderLib(){
  const cats=[...new Set(S.entries.map(e=>e.cat).filter(Boolean))];
  
- $("#mini").innerHTML=S.entries.length?`<span>${S.entries.length} info${S.entries.length>1?"s":""} dans ton carnet</span><span>${due().length} à tester</span>${tk()}${catBtn()}`:"";
+ $("#mini").innerHTML=S.entries.length?`<span>${S.entries.length} info${S.entries.length>1?"s":""} dans ton Concept</span><span>${due().length} à tester</span>${tk()}${catBtn()}`:"";
  $("#cats").innerHTML=cats.length?[`<button class="chip" data-c="" aria-pressed="${fcat===""}">Toutes</button>`].concat(cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${fcat===c}">${esc(c)}</button>`)).join(""):"";
  $("#cats").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{fcat=b.dataset.c;renderLib()});
  const k=$("#s").value.toLowerCase();
  const l=S.entries.filter(e=>(!fcat||e.cat===fcat)&&(e.title+e.note+(e.source||"")+(e.cat||"")).toLowerCase().includes(k));
  $("#lgrid").innerHTML=l.length?l.map(e=>`<article class="card" data-id="${e.id}" style="background:${e.col||col(e.cat)}"><h3${e.tc?` style="color:${e.tc}"`:""}>${e.emoji?e.emoji+" ":""}${esc(e.title)}</h3><div class="np${e.html?"":" pw"}">${e.html||esc(e.note)}</div>
   <div class="meta"><button class="del xc" data-d="${e.id}" aria-label="Supprimer l’information" title="Supprimer">${XS}</button></div></article>`).join(""):
-  `<div class="empty" style="grid-column:1/-1">${S.entries.length?"Aucun résultat.":"Ton carnet est vide. Appuie sur le + pour ajouter ta première information."}</div>`;
+  `<div class="empty" style="grid-column:1/-1">${S.entries.length?"Aucun résultat.":"Ton Concept est vide. Appuie sur le + pour ajouter ta première information."}</div>`;
  
  $("#count").textContent=S.entries.length?(k||fcat?`${l.length} résultat${l.length>1?"s":""} sur ${S.entries.length}`:`${S.entries.length} information${S.entries.length>1?"s":""} dans ta bibliothèque`):"";
 }
 function renderHome(){
- const VL=CF?S.entries.filter(e=>e.kind===CF):S.entries;$("#grid").innerHTML=VL.length?VL.map(e=>`<article class="card" data-id="${e.id}" style="background:${e.col||col(e.cat)}"><h3${e.tc?` style="color:${e.tc}"`:""}>${e.emoji?e.emoji+" ":""}${esc(e.title)}</h3><div class="np${e.html?"":" pw"}">${e.html||esc(e.note)}</div><div class="meta"><button class="del xc" data-d="${e.id}" aria-label="Supprimer l’information" title="Supprimer">${XS}</button></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1">${S.entries.length?"Aucune information dans cette catégorie.":"Ton carnet est vide. Appuie sur le + pour ajouter ta première information."}</div>`;
+ const VL=CF?S.entries.filter(e=>e.kind===CF):S.entries;$("#grid").innerHTML=VL.length?VL.map(e=>`<article class="card" data-id="${e.id}" style="background:${e.col||col(e.cat)}"><h3${e.tc?` style="color:${e.tc}"`:""}>${e.emoji?e.emoji+" ":""}${esc(e.title)}</h3><div class="np${e.html?"":" pw"}">${e.html||esc(e.note)}</div><div class="meta"><button class="del xc" data-d="${e.id}" aria-label="Supprimer l’information" title="Supprimer">${XS}</button></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1">${S.entries.length?"Aucune information dans cette catégorie.":"Ton Concept est vide. Appuie sur le + pour ajouter ta première information."}</div>`;
  renderLib();
 }
 let KC=false;
@@ -771,7 +771,7 @@ function openNote(e){
  [["t",e&&e.title],["src",e&&e.source]].forEach(([i,v])=>$("#"+i).value=v||"");
  $("#rev").checked=!!(e&&e.rev);PX={};
  kind=e?e.kind:"Concept";NS={emoji:e&&e.emoji||"",col:e&&e.col||autoCol(S.entries),tc:e&&e.tc||""};
- $("#ntitle").textContent=e?"Modifier l’information":"Nouvelle information";$("#save").textContent=e?"Enregistrer":"Ajouter à mon carnet";
+ $("#ntitle").textContent=e?"Modifier l’information":"Nouveau concept";$("#save").textContent=e?"Enregistrer":"Ajouter à mon Concept";
  SR=null;$("#n").innerHTML=e?(e.html||esc(e.note).replace(/\n/g,"<br>")):"";renderKinds();picker("pk",NS);renderTC("n",()=>NS);$("#dlg").showModal();$("#t").focus()}
 const fm=$("#fm"),fab=$("#open"),tgl=o=>{fm.hidden=!o;fab.setAttribute("aria-expanded",o)};
 fab.onclick=()=>tgl(fm.hidden);
@@ -785,7 +785,7 @@ $("#save").onclick=()=>{
  if(!t||!n){toast("Ajoute un titre et ce que tu retiens");return}
  const d={title:t,note:n,html,source:$("#src").value.trim(),kind,rev:$("#rev").checked,emoji:NS.emoji,col:NS.col||autoCol(S.entries),tc:NS.tc},e=NE&&S.entries.find(x=>x.id===NE);
  if(e){Object.assign(e,d);S.entries=[e,...S.entries.filter(x=>x!==e)]}else S.entries.unshift({id:Date.now(),...d,date:today(),box:0,due:today()});
- save();$("#dlg").close();renderHome();toast(e?"Information modifiée":"Ajouté à ton carnet");NE=null;
+ save();$("#dlg").close();renderHome();toast(e?"Information modifiée":"Ajouté à ton Concept");NE=null;
 };
 $("#s").oninput=renderLib;
 
@@ -804,7 +804,7 @@ function grade(e,r){e.box=r===0?0:r===1?e.box:Math.min(e.box+1,5);e.due=addDays(
 function start(all){const ids=shuffle((all?S.entries.filter(e=>e.rev):due()).map(e=>e.id)).slice(0,10);Q={ids,i:0,ok:0};renderTest()}
 function renderTest(){
  const el=$("#test");
- if(!S.entries.some(e=>e.rev)){el.innerHTML=`<div class="glass empty"><h2 style="margin-top:0">Rien à tester pour l’instant</h2><p>Coche « Ajouter aux révisions possibles » quand tu crées une information, puis reviens ici : je te poserai des questions dessus.</p><button class="btn" id="go">Aller au carnet</button></div>`;$("#go").onclick=()=>setTab("home");return}
+ if(!S.entries.some(e=>e.rev)){el.innerHTML=`<div class="glass empty"><h2 style="margin-top:0">Rien à tester pour l’instant</h2><p>Coche « Ajouter aux révisions possibles » quand tu crées une information, puis reviens ici : je te poserai des questions dessus.</p><button class="btn" id="go">Aller au Concept</button></div>`;$("#go").onclick=()=>setTab("home");return}
  if(!Q){const d=due().length;
   el.innerHTML=`<div class="glass center"><h2 style="margin-top:0">Prêt à tester ta mémoire ?</h2><p style="color:var(--muted)">${d?`${d} information${d>1?"s":""} ${d>1?"sont prêtes":"est prête"} à être revue${d>1?"s":""}.`:"Tu as tout révisé pour aujourd’hui. Bravo !"}</p><button class="btn" id="go">${d?"Commencer le test":"S’entraîner quand même"}</button></div>`;
   $("#go").onclick=()=>start(!d);return}
@@ -896,16 +896,17 @@ function renderLists(f){
   if(f)q.focus();return}
  LV.o=null;
  const tags=[...new Set(S.lists.flatMap(x=>x.items.filter(i=>!i.done).flatMap(i=>i.tags)))],n=nT();
- el.innerHTML=`<div class="tools" style="margin-top:34px;justify-content:space-between"><h2 style="margin:0">Listes</h2></div>
- <div class="tools"><button class="chip" data-v="lists" aria-pressed="${LV.v==="lists"}">Mes listes</button>${tags.map(g=>`<button class="chip" data-v="#${esc(g)}" aria-pressed="${LV.v==="#"+g}">#${esc(g)}</button>`).join("")}</div>
+ if(LV.v.startsWith("#")&&!tags.includes(LV.v.slice(1)))LV.v="lists";
+ el.innerHTML=`<div style="margin-top:34px"></div>
+ ${tags.length?`<div class="tools">${tags.map(g=>`<button class="chip" data-v="#${esc(g)}" aria-pressed="${LV.v==="#"+g}">#${esc(g)}</button>`).join("")}</div>`:""}
  ${LV.v==="lists"?index():agg(LV.v)}`}
 $("#lists").addEventListener("click",e=>{
  const a=e.target.closest("[data-lk],[data-tg],[data-a],[data-o],[data-v]");if(!a)return;
  const D=a.dataset,r=a.closest(".it"),lcd=a.closest(".lc"),l=S.lists.find(x=>x.id===(r?r.dataset.l:lcd?lcd.dataset.o:LV.o)),i=r&&l?l.items.find(x=>x.id===r.dataset.i):null;
  let f=false;if(D.a!=="dl")LV.del=false;
- if(D.lk){const en=S.entries.find(x=>x.title.toLowerCase()===D.lk.trim().toLowerCase());if(en){setTab("home");openNote(en)}else toast("Aucune information « "+D.lk+" » dans ton carnet");return}
+ if(D.lk){const en=S.entries.find(x=>x.title.toLowerCase()===D.lk.trim().toLowerCase());if(en){setTab("home");openNote(en)}else toast("Aucune information « "+D.lk+" » dans ton Concept");return}
  if(D.tg){LV.v="#"+D.tg;LV.o=null}
- else if(D.v){LV.v=D.v;LV.o=null;LV.edit=null}
+ else if(D.v){LV.v=D.v===LV.v?"lists":D.v;LV.o=null;LV.edit=null}
  else if(D.o){LV.o=D.o;LV.v="lists"}
  else if(D.a==="new"||D.a==="cz"){openLD(D.a==="cz"&&l?l:null);return}
  else if(D.a==="back"){LV.o=null;LV.edit=null}
@@ -929,7 +930,7 @@ $("#lists").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(
 let PX={};
 function picker(id,st){
  const el=$("#"+id);
- el.innerHTML=`<div class="pr"><label>Fond</label><div class="line"><input type="color" class="cp" value="${st.col||"#E3EBDD"}" aria-label="Choisir la couleur de fond" title="Choisir la couleur de fond"><button type="button" class="chip dice" data-rnd aria-label="Couleur aléatoire" title="Couleur aléatoire">${DICE}</button></div></div>`;
+ el.innerHTML=`<div class="pr"><label>Contour</label><div class="line"><input type="color" class="cp" value="${st.col||"#E3EBDD"}" aria-label="Choisir la couleur du contour" title="Choisir la couleur du contour"><button type="button" class="chip dice" data-rnd aria-label="Couleur aléatoire" title="Couleur aléatoire">${DICE}</button></div></div>`;
  el.querySelector(".cp").oninput=e=>{st.col=e.target.value};
  el.querySelector("[data-rnd]").onclick=e=>{const c=rndBg();st.col=c;el.querySelector(".cp").value=c;spin(e.currentTarget)};
 }
@@ -1182,10 +1183,10 @@ document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.target.clo
   return '<span class="art" aria-hidden="true">'+art+'</span>'}
  function shape(R,lo,hi){const h=()=>Math.round(lo+R()*(hi-lo))+"px";return h()+" "+h()+" "+h()+" "+h()+" / "+h()+" "+h()+" "+h()+" "+h()}
  function look(c,P,R){c.style.setProperty("--g1",P[1]);c.style.setProperty("--g2",P[2]);c.style.setProperty("--ang",Math.round(R()*360)+"deg")}
- /* cartes (Carnet, Bibliothèque, Listes) et cadre d'une liste ouverte */
+ /* cartes (Concept, Bibliothèque, Listes) et cadre d'une liste ouverte */
  function deco(c){
   if(c.querySelector(":scope>.art"))return;
-  const isCard=c.classList.contains("card"),key=(c.dataset.id||c.dataset.o||c.id||"g")+(c.classList.contains("lc")?"L":isCard?"N":"G")+c.style.backgroundColor,R=rng(key);
+  const isCard=c.classList.contains("card"),key=(c.dataset.id||c.dataset.o||c.id||"g")+(c.classList.contains("lc")?"L":isCard?"N":"G"),R=rng(key);
   const P=tints(c.style.backgroundColor||"#E3EBDD");
   c.style.setProperty("--shape",isCard?shape(R,24,52):shape(R,34,56));
   if(isCard){
@@ -1195,6 +1196,7 @@ document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.target.clo
    c.style.setProperty("--mx",(sg()*(2.5+R()*2.5)).toFixed(1)+"px");
    c.style.setProperty("--my",(sg()*(2.5+R()*2.5)).toFixed(1)+"px");
    c.style.setProperty("--tilt",(sg()*(.25+R()*.35)).toFixed(2)+"deg")}
+  c.style.setProperty("--bord",c.style.backgroundColor||"#E3EBDD");
   look(c,P,R);
   c.insertAdjacentHTML("afterbegin",blobs(R,isCard?3:4,P,!isCard,c.style.backgroundColor||"#E3EBDD"))}
  /* fenêtres de modification : les taches suivent la couleur de fond choisie, en direct */
@@ -1202,8 +1204,8 @@ document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.target.clo
   if(!d||!col)return;
   const R=rng("d"+d.id),P=tints(col);
   if(!d.querySelector(":scope>.art")){d.style.setProperty("--shape",shape(R,40,56));d.insertAdjacentHTML("afterbegin",blobs(R,4,P,true,col))}
-  const Rc=rng("c"+col);d.querySelectorAll(":scope>.art i").forEach((el,k,all)=>{const [a,b,c]=duo(Rc,k,all.length);el.style.setProperty("--c3",c);el.style.setProperty("--c1",a);el.style.setProperty("--c2",b)});
-  d.style.background=col;look(d,P,R)}
+  const Rc=rng("c"+d.id);d.querySelectorAll(":scope>.art i").forEach((el,k,all)=>{const [a,b,c]=duo(Rc,k,all.length);el.style.setProperty("--c3",c);el.style.setProperty("--c1",a);el.style.setProperty("--c2",b)});
+  d.style.setProperty("--bord",col);look(d,P,R)}
  const _picker=picker;
  picker=function(id,st){
   _picker(id,st);
@@ -1295,5 +1297,9 @@ document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.target.clo
  }else setInterval(()=>{if(!document.hidden)update()},120);
 })();
 </script>
+<style id="contour">
+/* La couleur choisie ne colore que le contour du cadre */
+.card.card.card:not(.drag-src),.glass.glass.glass.tint,#dlg#dlg#dlg,#ldlg#ldlg#ldlg{border-color:var(--bord,var(--filet))}
+</style>
 </body>
 </html>
