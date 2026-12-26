@@ -1353,5 +1353,64 @@ document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.target.clo
 .ghost.ghost.ghost{opacity:.65!important}
 .it.ghost.ghost{background:#060C11;color:#FFF1E2;--ink:#FFF1E2;--muted:#D9CBBB;box-sizing:border-box}
 </style>
+<dialog id="bdlg"><div class="dl"><h2>Sauvegarde</h2>
+<p>Garde une copie de tes concepts et de tes listes dans un fichier.</p>
+<p id="binfo" style="font-size:14px;opacity:.75"></p>
+<input type="file" id="bfile" accept=".json,application/json" hidden>
+<div class="acts" style="flex-wrap:wrap"><button class="btn soft" id="bclose">Fermer</button><button class="btn soft" id="bimp">Restaurer</button><button class="btn" id="bexp">Exporter</button></div></div></dialog>
+<script>
+(function(){
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ const b=document.createElement("button");b.className="chip";b.textContent="⤓";b.title="Sauvegarde";b.setAttribute("aria-label","Sauvegarde");$(".hist").appendChild(b);
+ const d=$("#bdlg"),info=()=>{const t=localStorage.getItem("mnemo2-export");$("#binfo").textContent=t?"Dernier export : "+new Date(+t).toLocaleDateString("fr-FR"):"Aucun export pour le moment."};
+ b.onclick=()=>{info();d.showModal()};
+ $("#bclose").onclick=()=>d.close();
+ $("#bexp").onclick=async()=>{
+  const name="echo-sauvegarde-"+today()+".json",file=new File([JSON.stringify(S)],name,{type:"application/json"});
+  try{
+   if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});
+   else{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+   localStorage.setItem("mnemo2-export",Date.now());info()
+  }catch(e){}
+ };
+ $("#bimp").onclick=()=>$("#bfile").click();
+ $("#bfile").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+   const n=JSON.parse(await f.text());
+   if(!Array.isArray(n.entries)||!Array.isArray(n.lists))throw 0;
+   if(!confirm("Remplacer les données actuelles par celles de ce fichier ("+n.entries.length+" concepts, "+n.lists.length+" listes) ?"))return;
+   S=n;S.fc=S.fc||{};ensureCats();save();renderHome();if(tab==="lists")renderLists();d.close();toast("Données restaurées")
+  }catch(err){d.close();toast("Ce fichier n’est pas une sauvegarde ECHO")}
+ };
+})();
+</script>
+<style>
+#rdlg#rdlg{color:#FFF1E2;background:radial-gradient(90% 120% at 100% 0,#F08A3C,#9C7047 22%,#3A5A53 38%,#1F5458 50%,transparent 75%),radial-gradient(70% 90% at 0 100%,#E8582A,#66664F 30%,#1F5458 50%,transparent 75%),#020406;border:2.5px solid var(--filet);border-radius:44px 18px 44px 18px;max-width:420px;padding:12px;box-shadow:0 30px 80px -20px #000}
+#rdlg .dl{background:rgba(2,4,6,.8);border-radius:34px 12px 34px 12px;padding:24px;text-align:center}
+#rdlg h2{margin:0 0 6px}#rdlg .acts{justify-content:center}
+</style>
+<dialog id="rdlg" aria-labelledby="rt"><div class="dl"><h2 id="rt">Pense à sauvegarder</h2><p id="rmsg" style="margin:0"></p>
+<div class="acts"><button class="btn soft" id="rlater">Plus tard</button><button class="btn" id="rsave">Sauvegarder</button></div></div></dialog>
+<script>
+(function(){
+ const WEEK=7*864e5,d=$("#rdlg");
+ function check(){
+  if(!S.entries.length&&!S.lists.length)return;
+  const now=Date.now(),last=+localStorage.getItem("mnemo2-export")||0;
+  let since=last||+localStorage.getItem("mnemo2-debut");
+  if(!since){localStorage.setItem("mnemo2-debut",now);return}
+  if(now-since<WEEK||now<+localStorage.getItem("mnemo2-plus-tard")||document.querySelector("dialog[open]"))return;
+  $("#rmsg").textContent=last?"Ta dernière sauvegarde date de "+Math.floor((now-last)/864e5)+" jours.":"Tu n’as pas encore sauvegardé tes données.";
+  d.showModal()
+ }
+ const later=()=>localStorage.setItem("mnemo2-plus-tard",Date.now()+864e5);
+ $("#rlater").onclick=()=>{later();d.close()};
+ d.addEventListener("cancel",later);
+ $("#rsave").onclick=()=>{d.close();$("#bexp").click()};
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
+ check();
+})();
+</script>
 </body>
 </html>
